@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Optimizer Pro</title>
+    <meta name="description" content="Client-side image compressor and format converter for web developers and designers">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__title">Image Optimizer Pro</h1>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <svg class="icon__feathericons theme-toggle__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Mode Selection -->
+        <section class="mode-section">
+            <div class="mode-section__container">
+                <h2 class="mode-section__title">Choose Your Optimization Mode</h2>
+                <div class="mode-selector">
+                    <label class="mode-option">
+                        <input type="radio" name="optimization-mode" value="single" checked class="mode-option__input">
+                        <div class="mode-option__content">
+                            <div class="mode-option__header">
+                                <svg class="icon__feathericons mode-option__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                    <polyline points="21,15 16,10 5,21"></polyline>
+                                </svg>
+                                <h3 class="mode-option__title">Single Image + Multiple Settings</h3>
+                            </div>
+                            <p class="mode-option__description">Perfect for experimenting with different quality and format settings on one image</p>
+                        </div>
+                    </label>
+                    
+                    <label class="mode-option">
+                        <input type="radio" name="optimization-mode" value="batch" class="mode-option__input">
+                        <div class="mode-option__content">
+                            <div class="mode-option__header">
+                                <svg class="icon__feathericons mode-option__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14,2 14,8 20,8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10,9 9,9 8,9"></polyline>
+                                </svg>
+                                <h3 class="mode-option__title">Multiple Images + Same Settings</h3>
+                            </div>
+                            <p class="mode-option__description">Ideal for batch processing photo galleries, product images, etc.</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="upload-section">
+            <div class="upload-section__container">
+                <h2 class="upload-section__title" id="upload-title">Upload Image</h2>
+                <label for="file-input" class="upload-dropzone" id="upload-dropzone">
+                    <svg class="icon__feathericons upload-dropzone__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17,8 12,3 7,8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p class="upload-dropzone__text" id="upload-text">Drop image here or click to select</p>
+                    <input type="file" class="upload-dropzone__input" id="file-input" accept="image/jpeg,image/jpg,image/png,image/webp" aria-label="Upload images">
+                </label>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <!-- Settings Section -->
+        <section class="filters-section" id="filters-section" style="display: none;">
+            <div class="filters-section__container">
+                <h2 class="filters-section__title" id="settings-title">Optimization Settings</h2>
+                
+                <!-- Single Image Mode: Multiple Setting Presets -->
+                <div class="settings-presets" id="settings-presets" style="display: none;">
+                    <div class="preset-group">
+                        <h3 class="preset-group__title">Choose Settings to Compare</h3>
+                        <div class="preset-list">
+                            <label class="preset-option">
+                                <input type="checkbox" class="preset-checkbox" data-preset="high-quality" checked>
+                                <div class="preset-content">
+                                    <h4>High Quality</h4>
+                                    <p>90% quality, WebP format, original size</p>
+                                </div>
+                            </label>
+                            
+                            <label class="preset-option">
+                                <input type="checkbox" class="preset-checkbox" data-preset="balanced" checked>
+                                <div class="preset-content">
+                                    <h4>Balanced</h4>
+                                    <p>80% quality, WebP format, 1920px max</p>
+                                </div>
+                            </label>
+                            
+                            <label class="preset-option">
+                                <input type="checkbox" class="preset-checkbox" data-preset="web-optimized" checked>
+                                <div class="preset-content">
+                                    <h4>Web Optimized</h4>
+                                    <p>70% quality, WebP format, 1280px max</p>
+                                </div>
+                            </label>
+                            
+                            <label class="preset-option">
+                                <input type="checkbox" class="preset-checkbox" data-preset="thumbnail">
+                                <div class="preset-content">
+                                    <h4>Thumbnail</h4>
+                                    <p>60% quality, JPEG format, 400px max</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Batch Mode: Single Settings -->
+                <div class="facets" id="batch-settings">
+                    <div class="facet">
+                        <h3 class="facet__title">Quality</h3>
+                        <div class="facet__content">
+                            <input type="range" class="facet__slider" id="quality-slider" min="0.1" max="1" step="0.1" value="0.8" aria-label="Image quality">
+                            <span class="facet__value" id="quality-value">80%</span>
+                        </div>
+                    </div>
+
+                    <div class="facet">
+                        <h3 class="facet__title">Output Format</h3>
+                        <div class="facet__content">
+                            <select class="facet__select" id="format-select" aria-label="Output format">
+                                <option value="webp">WebP (Recommended)</option>
+                                <option value="jpeg">JPEG</option>
+                                <option value="png">PNG</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="facet">
+                        <h3 class="facet__title">Max Width</h3>
+                        <div class="facet__content">
+                            <select class="facet__select" id="size-select" aria-label="Maximum width">
+                                <option value="original">Original</option>
+                                <option value="1920">1920px</option>
+                                <option value="1280">1280px</option>
+                                <option value="800">800px</option>
+                                <option value="400">400px</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ACTION BUTTONS - THIS WAS MISSING! -->
+                <div class="facet">
+                    <div class="facet__actions">
+                        <button type="button" class="btn btn--primary" id="process-btn" disabled>
+                            <svg class="icon__feathericons btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M14 9V5a3 3 0 0 0-6 0v4"></path>
+                                <rect x="2" y="9" width="20" height="11" rx="2" ry="2"></rect>
+                            </svg>
+                            <span id="process-text">Optimize Images</span>
+                        </button>
+                        <button type="button" class="btn btn--secondary" id="download-all-btn" disabled>
+                            <svg class="icon__feathericons btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7,10 12,15 17,10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download All
+                        </button>
+                        <button type="button" class="btn btn--secondary" id="clear-all-btn">
+                            <svg class="icon__feathericons btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M3 6h18"></path>
+                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                            </svg>
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Results Section -->
+        <section class="results-section" id="results-section" style="display: none;">
+            <div class="results-section__container">
+                <h2 class="results-section__title">Results</h2>
+                <div class="card-grid" id="card-grid"></div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section class="progress-section" id="progress-section" style="display: none;">
+            <div class="progress-section__container">
+                <div class="progress-bar">
+                    <div class="progress-bar__fill" id="progress-fill"></div>
+                </div>
+                <p class="progress-text" id="progress-text">Processing images...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
